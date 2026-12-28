@@ -1,0 +1,25 @@
+Criterion, written 2026-12-28 before the first scored run (after a timing pilot on cases 1990 and 1991, not scored).
+
+Cases: rows 0..N-1 of the authors' PPN-Pack file sequential_testing_shape_codes_96_type_2000_80_num_rand.npy. The 1000
+sequences of the paper are not public, so these are other random sequences of the same 96 objects, and the comparison
+with the paper is between means over different samples. All methods run on the same cases.
+Physics takes 20 to 100 s per case and thread, so 1000 cases do not fit in the budget of about 4 hours.
+A) Fixed order (Table I): sdf, dblf, hm, N = 200. mta, first and random are left out for time.
+B) Controllable order (Table III): sdf, dblf, N = 60 (budget).
+C) Repeat: cases 0-3 of A/sdf run twice; volumes and counts are compared.
+A case stopped by the 900 s limit is reported and set aside; at least 95 % of the cases must finish.
+
+success: (1) SDF-Pack, fixed: volume, compactness and objects within 5 % of 15054.56 / 0.51 / 37.38;
+         (2) dblf and hm, fixed: volume within 5 % of 13971.31 and 14482.61;
+         (3) SDF-Pack above dblf and above hm in volume, paired difference over 2 standard errors;
+         (4) B: SDF-Pack within 5 % of 16363.34 and above dblf by over 2 standard errors.
+partial: SDF-Pack above dblf by over 2 standard errors in A, but one of the points above fails or B is incomplete.
+failed:  SDF-Pack not above dblf in A, or the code does not run.
+The baselines are objective functions from PPN-Pack inside the published search, not code of this repository.
+
+Amendment, 2026-12-28 03:16, for time only, after 2 scored cases (cases 0 and 2 of A/sdf, 110 s each with four
+processes; the plan above would need about 6 hours): sdf and dblf fixed stay at N = 200; hm fixed N = 100 (cases 0-99,
+paired with the same cases of sdf); B with N = 40 per method. Points (1) to (4) and the labels are unchanged.
+
+Second amendment, 2026-12-28 04:07, for time only, after 98 cases of A/sdf (130 s each) and before any baseline case:
+dblf fixed N = 100 like hm, both paired with cases 0-99 of sdf. The rest is unchanged.
