@@ -171,9 +171,13 @@ ten cases. With a fixed order it only makes sense together with the later stop, 
 place even in an almost empty bin. So these two rules move the results a lot, and the gaps may come from them, but
 this is not shown.
 
-**Confirmed again in the current upstream files**: `demos.py` with the missing files supplied packs 0 objects and stops
-with ZeroDivisionError at line 146. PPN-Pack has the call `model.add_object(obj)` in the same loop
-(`demos_network.py`, line 142). With this
-line added to a copy, the missing files and the `.obj` meshes, `demos.py` ran to the end on the CPU with the authors' own
-`construct_sdf()`: case 0, buffer of 5, 45 objects, 21151 cm3, 11 minutes. PyBullet 3.2.5 refuses the URDF with the `.ply` mesh. The Drive archive has 384 files
-and no sequences. The two open issues (#2, #3) have no answer.
+**Confirmed again in the current upstream files**
+- `demos.py` with the missing files supplied packs 0 objects and stops with ZeroDivisionError at line 146. PPN-Pack has
+  the call `model.add_object(obj)` in the same loop (`demos_network.py`, line 142).
+- With this line added to a copy, the missing files and the `.obj` meshes, `demos.py` runs to the end on the CPU with the
+  authors' own `construct_sdf()`: case 0, buffer of 5, 45 objects, 21150.6 cm3, compactness 0.7122, 11 minutes.
+  `docker/run_cases.py` gives the same three values for this case.
+- PyBullet 3.2.5 refuses the URDF with the `.ply` mesh.
+- The Drive archive has 384 files and no sequences. The two open issues (#2, #3) have no answer.
+
+**Final test**: image built from a fresh clone of this branch, default demo: PASS, with the same six rows as in the first test.
